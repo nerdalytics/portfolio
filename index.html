@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e1216">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
   <title>Portfolio | Applied AI and game development tools</title>
   <meta name="description" content="Explore the Kestrel motion lab, Project MOBA, Pred Matchup, cc-mods for Claude Code and the Beacon signals library.">
   <meta property="og:title" content="Kestrel · Game development tools">
@@ -17,6 +19,7 @@
   <link rel="preload" href="media/knight-0.webp" as="image">
   <link rel="stylesheet" href="style.css">
   <script src="motion.js" defer></script>
+  <script src="profile.js" defer></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -28,8 +31,12 @@
 </svg>
 <a href="#kestrel" class="skip">Skip to project</a>
 <header><div class="wrap bar">
-  <a class="brand" href="#top"><img src="mark.svg" alt="" width="34" height="32">Portfolio</a>
+  <a class="brand" href="#top"><img src="mark.svg" alt="" width="34" height="32"><span data-brand>Portfolio</span></a>
   <nav aria-label="Portfolio"><a href="#studies">Motion tests</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
+  <button type="button" class="external" id="profile-toggle" aria-haspopup="dialog" hidden>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path id="shackle" d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>
+    <span>Reveal profile</span>
+  </button>
 </div></header>
 <main>
 <section class="hero" id="kestrel" aria-labelledby="main-title">
@@ -197,6 +204,10 @@
         <div><h3 id="beacon-title">Beacon</h3><span class="mono">TypeScript and Node.js</span></div>
       </div>
       <p>I wrote Beacon to learn how reactive signals work. It tracks which properties a calculation reads. If several calculations finish out of order, an older result can't overwrite the newest one.</p>
+      <div class="links" id="beacon-links" hidden>
+        <a data-private-link="beacon">Source code <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <a data-private-link="timing">Timing test <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
     </article>
     <article id="qwen-code" aria-labelledby="qwen-title">
       <div class="project-name">
@@ -230,13 +241,33 @@
 </section>
 <section id="about" class="about">
   <div class="wrap block split">
-    <div><p class="eyebrow"><span></span>About me</p><h2>Software engineer</h2>
-</div>
-    <div><p>I lead a team building the canvas for a photo editor. I also teach colleagues how to use Claude Code and help them spot work they can automate for others.</p>
+    <div>
+      <p class="eyebrow"><span></span>About me</p>
+      <h2 id="profile-heading" tabindex="-1">Software engineer</h2>
+      <button class="jump" id="profile-open" type="button" aria-haspopup="dialog" hidden>Enter reveal code <svg aria-hidden="true"><use href="#next"/></svg></button>
+      <div class="links" id="profile-links" hidden>
+        <a data-private-link="profile">GitHub profile <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <button id="profile-hide" type="button">Hide profile</button>
+      </div>
+    </div>
+    <div><p id="profile-intro">I lead a team building the canvas for a photo editor. I also teach colleagues how to use Claude Code and help them spot work they can automate for others.</p>
     <p>I also built a Warcraft III replay parser and decision trees for a Quake III mod. Today I’m interested in how a small team can build a cast of characters that each move in their own way.</p></div>
   </div>
 </section>
 </main>
-<footer class="wrap"><a class="brand" href="#top"><img src="mark.svg" alt="" width="26" height="26">Portfolio</a><a href="#top">Back to top <svg aria-hidden="true" class="reverse"><use href="#down"/></svg></a></footer>
+<footer class="wrap"><a class="brand" href="#top"><img src="mark.svg" alt="" width="26" height="26"><span data-brand>Portfolio</span></a><a href="#top">Back to top <svg aria-hidden="true" class="reverse"><use href="#down"/></svg></a></footer>
+<dialog id="profile-dialog" aria-labelledby="dialog-title" aria-describedby="profile-help">
+  <form id="profile-form" autocomplete="off">
+    <div class="dialog-top">
+      <h2 id="dialog-title">Reveal profile</h2>
+      <button type="button" id="profile-close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    </div>
+    <p id="profile-help">Enter the code I shared with you to see my name and work details. Refresh the page to hide them again.</p>
+    <label for="profile-code">Reveal code</label>
+    <input type="password" id="profile-code" maxlength="64" required autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" autofocus aria-describedby="profile-error">
+    <p id="profile-error" role="alert"></p>
+    <button class="unlock" type="submit">Show profile</button>
+  </form>
+</dialog>
 </body>
 </html>
