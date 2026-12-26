@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e1216">
   <title>Portfolio | Applied AI and game development tools</title>
-  <meta name="description" content="Explore the Kestrel motion lab, Project MOBA, cc-mods for Claude Code and Beacon, a reactive TypeScript library.">
+  <meta name="description" content="Explore the Kestrel motion lab, Project MOBA, Pred Matchup, cc-mods for Claude Code and the Beacon signals library.">
   <meta property="og:title" content="Kestrel · Game development tools">
   <meta property="og:description" content="A knight, a ghost and a moving deck. Two motion studies and a rig test in Godot and Blender.">
   <meta property="og:image" content="https://nerdalytics.github.io/portfolio/media/cover.jpg">
@@ -157,6 +157,21 @@
         <p>I'd replay a turn and an attack with Kestrel on and off for one hero. Then I'd check the player and observer views against the game's timing for movement and hits.</p>
       </details>
     </article>
+    <article id="pred-matchup" aria-labelledby="pred-title">
+      <div class="project-name">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path class="pale" d="m13 13-9 4 9 25 9-4m13-25 9 4-9 25-9-4"/>
+          <rect x="14" y="5" width="20" height="30" rx="3" class="pale"/>
+          <path d="m24 12 5 8-5 8-5-8Z"/>
+        </svg>
+        <div><h3 id="pred-title">Pred Matchup</h3><span class="mono">Draft and item planner</span></div>
+      </div>
+      <p>With all six item slots full, is anything worth selling? I built a planner for Predecessor that compares one swap at a time. A single enemy purchase can change its advice from keeping your gear to replacing one item.</p>
+      <div class="links">
+        <a href="https://nerdalytics.github.io/pred-matchup/">Try the planner <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="https://github.com/nerdalytics/pred-matchup/blob/8a1ccdfc1b3eb03f97603cc24db49f894ef03d02/test/swaps.test.js#L46-L62">See the test <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </article>
     <article id="cc-mods" aria-labelledby="mods-title">
       <div class="project-name">
         <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -182,21 +197,6 @@
         <div><h3 id="beacon-title">Beacon</h3><span class="mono">TypeScript and Node.js</span></div>
       </div>
       <p>I wrote Beacon to learn how reactive signals work. It tracks which properties a calculation reads. If several calculations finish out of order, an older result can't overwrite the newest one.</p>
-    </article>
-    <article id="pred-matchup" aria-labelledby="pred-title">
-      <div class="project-name">
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <path class="pale" d="m13 13-9 4 9 25 9-4m13-25 9 4-9 25-9-4"/>
-          <rect x="14" y="5" width="20" height="30" rx="3" class="pale"/>
-          <path d="m24 12 5 8-5 8-5-8Z"/>
-        </svg>
-        <div><h3 id="pred-title">Pred Matchup</h3><span class="mono">Game tools</span></div>
-      </div>
-      <p>I designed a draft and equipment planner for Predecessor. When patch notes disagree on a value, the checker links both sources for review and leaves the calculator unchanged.</p>
-      <div class="links">
-        <a href="https://github.com/nerdalytics/pred-matchup">Explore the project <svg aria-hidden="true"><use href="#out"/></svg></a>
-        <a href="https://github.com/nerdalytics/pred-matchup/blob/main/data/continuity.md">See the checks <svg aria-hidden="true"><use href="#out"/></svg></a>
-      </div>
     </article>
     <article id="qwen-code" aria-labelledby="qwen-title">
       <div class="project-name">

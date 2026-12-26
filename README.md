@@ -7,6 +7,7 @@ Kestrel is a character motion experiment in Godot and Blender. Turn the knight w
 ## Other projects
 
 - [Project MOBA](https://nerdalytics.github.io/portfolio/#project-moba) is a private multiplayer prototype. The Kestrel pilot is planned.
+- [Pred Matchup](https://nerdalytics.github.io/pred-matchup/) helps Predecessor players plan a draft and compare item swaps. The [patch archive](https://nerdalytics.github.io/pred-matchup/patches.html) shows [where recorded values disagree](https://github.com/nerdalytics/pred-matchup/blob/main/data/continuity.md).
 - [cc-mods](https://github.com/nerdalytics/cc-mods) adds configurable gauges and developer tools to Claude Code.
 - [Beacon](https://nerdalytics.github.io/portfolio/#beacon) tracks reactive state in Node.js.
 
