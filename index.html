@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e1216">
+  <title>Portfolio | Applied AI and game development tools</title>
+  <meta name="description" content="Explore Kestrel, a character motion lab in Godot and Blender. Compare two motion tests and see how he checks the work of AI agents.">
+  <meta property="og:title" content="Kestrel · Game development tools">
+  <meta property="og:description" content="A knight, a ghost and a moving deck. Two motion studies and a rig test in Godot and Blender.">
+  <meta property="og:image" content="https://nerdalytics.github.io/portfolio/media/cover.jpg">
+  <meta property="og:image:alt" content="Kestrel, a low-poly knight in blue and gold armour">
+  <meta property="og:url" content="https://nerdalytics.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="media/knight-0.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="motion.js" defer></script>
+</head>
+<body id="top">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="turn" viewBox="0 0 24 24"><path d="M4 16c-5-3-1-8 8-8s13 5 8 8q-4 3-12 1m3-3-3 3 3 4"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m6 3 15 9-15 9Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+</svg>
+<a href="#kestrel" class="skip">Skip to project</a>
+<header><div class="wrap bar">
+  <a class="brand" href="#top"><img src="mark.svg" alt="" width="34" height="32">Portfolio</a>
+  <nav aria-label="Portfolio"><a href="#studies">Motion tests</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
+</div></header>
+<main>
+<section class="hero" id="kestrel" aria-labelledby="main-title">
+  <div class="wrap grid">
+    <div class="intro">
+      <p class="eyebrow"><span></span>Applied AI &amp; game development</p>
+      <h1 id="main-title">Kestrel</h1>
+      <p class="lead">A knight braces on a rising deck. A ghost drifts above it. How do you make them feel like they belong in the same world?</p>
+      <p class="desc">I built a motion lab in Godot and Blender to test how different characters react to the same event.</p>
+    </div>
+    <div class="figure">
+      <div class="turntable" id="spin" role="group" aria-label="Kestrel character turntable">
+        <svg class="scope" viewBox="0 0 560 560" aria-hidden="true">
+          <g fill="none" stroke="currentColor">
+            <circle cx="280" cy="280" r="220" opacity=".4"/>
+            <circle cx="280" cy="280" r="238" stroke-width="8" stroke-dasharray="1 9.38" opacity=".72"/>
+            <circle cx="280" cy="280" r="238" stroke-width="17" stroke-dasharray="1.5 123.12"/>
+            <path d="M280 15v530M15 280h530" stroke-dasharray="2 7"/>
+            <path d="M59 60h16m-8-8v16m418-8h16m-8-8v16M59 500h16m-8-8v16m418-8h16m-8-8v16" opacity=".8"/>
+            <path d="M77 405A238 238 0 0 1 43 257M481 152a238 238 0 0 1 37 135" stroke="var(--accent)" stroke-width="2" opacity=".65"/>
+          </g>
+        </svg>
+        <div class="model" role="img" aria-label="Kestrel, a running knight with a red plume and blue plate armour"></div>
+        <div class="angle mono" aria-hidden="true"><span id="azimuth">060°</span></div>
+      </div>
+      <div class="rotation enhance" role="group" aria-label="Rotate the knight">
+        <button data-turn="-1" aria-label="Rotate left"><svg class="reverse"><use href="#next"/></svg></button>
+        <button id="reset" title="Reset viewing angle" aria-label="Reset viewing angle"><svg aria-hidden="true"><use href="#turn"/></svg><span>Drag to rotate</span></button>
+        <button data-turn="1" aria-label="Rotate right"><svg><use href="#next"/></svg></button>
+        <span class="sr" id="angle" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="watch" id="watch" href="#studies"><svg aria-hidden="true"><use href="#play"/></svg>Watch motion tests</a>
+      <a class="read" href="#process">How I used AI <svg aria-hidden="true"><use href="#down"/></svg></a>
+    </div>
+  </div>
+</section>
+<section class="wrap block" id="studies" aria-labelledby="motion-title">
+  <div class="section-head">
+    <h2 id="motion-title">Motion tests</h2>
+    <div class="switcher enhance" role="group" aria-label="Choose a motion test">
+      <button data-study="ferry" aria-pressed="true">Moving deck</button>
+      <button data-study="beam" aria-pressed="false">Low beam</button>
+    </div>
+  </div>
+  <article id="ferry" class="experiment">
+    <h3 class="fallback">Moving deck</h3>
+    <div class="player">
+      <video id="ferry-clip" width="1260" height="560" muted playsinline controls preload="none" poster="media/ferry.jpg" aria-label="Moving deck comparison, silent" aria-describedby="ferry-summary" src="media/ferry.mp4"></video>
+      <button class="start enhance" aria-label="Play moving deck test"><svg><use href="#play"/></svg></button>
+    </div>
+    <div class="study-info">
+      <div>
+        <p class="eyebrow">01 &nbsp; / &nbsp; Moving deck</p>
+        <h3>Who needs a foothold?</h3>
+        <p id="ferry-summary">The knight shifts weight between his boots. The ghost follows the deck sideways but lags as it rises. I gave them the same deck motion and different rules for staying above it.</p>
+      </div>
+      <div class="chapters">
+        <h4>Watch each pair</h4>
+        <a href="media/ferry.mp4#t=0" data-at="0"><span>00:00</span>Knight and ghost<svg><use href="#play"/></svg></a>
+        <a href="media/ferry.mp4#t=4" data-at="4"><span>00:04</span>Minotaur and assassin<svg><use href="#play"/></svg></a>
+        <a href="media/ferry.mp4#t=8" data-at="8"><span>00:08</span>Veteran and minotaur<svg><use href="#play"/></svg></a>
+      </div>
+    </div>
+  </article>
+  <article id="beam" class="experiment">
+    <h3 class="fallback">Low beam</h3>
+    <div class="player">
+      <video id="beam-clip" width="1260" height="560" muted playsinline controls preload="none" poster="media/beam.jpg" aria-label="Low beam comparison with a slow-motion replay, silent" aria-describedby="beam-summary" src="media/beam.mp4"></video>
+      <button class="start enhance" aria-label="Play low beam test"><svg><use href="#play"/></svg></button>
+    </div>
+    <div class="study-info">
+      <div>
+        <p class="eyebrow">02 &nbsp; / &nbsp; Low beam</p>
+        <h3>When should a minotaur duck?</h3>
+        <p id="beam-summary">The four-legged minotaur ducks first and starts to rise while its back is still under the beam. The clip shows both characters anticipating the beam, then replays the approach at quarter speed.</p>
+        <a class="jump" data-at="3.34" href="media/beam.mp4#t=3.34"><svg><use href="#play"/></svg>Watch the slow replay</a>
+      </div>
+      <div class="counts">
+        <h4>How often did the test detect a crossing?</h4>
+        <table>
+          <thead><tr><th scope="col">Anticipation</th><th scope="col">Two legs</th><th scope="col">Four legs</th></tr></thead>
+          <tbody><tr><th scope="row">On</th><td>0</td><td>0</td></tr>
+          <tr><th scope="row">Off</th><td>104</td><td>139</td></tr></tbody>
+        </table>
+        <p>Each count is a sampled endpoint inside the beam. Several samples can belong to one collision. A short crossing between samples can go undetected.</p>
+      </div>
+    </div>
+  </article>
+</section>
+<section id="process" class="process">
+  <div class="wrap block split">
+    <div>
+      <p class="eyebrow"><span></span>AI in the workflow</p>
+      <h2>One more character.<br>Same movement code.</h2>
+      <p>I wanted to know whether another agent could add a character without my help at every step. I gave it a rig, movement rules and checks for reviewing a new character.</p>
+      <p>The agent adapted the assassin into a courier without changing any shared scripts. The general checks passed. Then a closer test caught the courier’s wrist passing through its thigh.</p>
+    </div>
+    <div class="study">
+      <p class="mono">Courier &nbsp;/&nbsp; Wrist clearance</p>
+      <ol>
+        <li><span>3°</span><p>A small outward adjustment left a crossing in the test.</p></li>
+        <li><span>5°</span><p>The wrist cleared the thigh in all 899 samples. The arm also hung differently at rest.</p></li>
+      </ol>
+      <p class="note">My next check is visual. Does the resting pose still suit the character?</p>
+    </div>
+    <details><summary>What I would test before shipping</summary><p>Kestrel is a lab prototype. I would start with one character, check its silhouette from the game camera and measure frame times on the target hardware. I would also verify that switching the animation system off leaves the timing of hits and movement unchanged.</p></details>
+  </div>
+</section>
+<section class="wrap block more" id="projects">
+  <h2>Other projects</h2>
+  <article><div><h3>Pred Matchup</h3><span class="mono">Game tools</span></div>
+    <p>I designed a draft and equipment planner for Predecessor. When patch notes disagree on a value, the checker links both sources for review and leaves the calculator alone.</p>
+    <div class="links"><a href="https://github.com/nerdalytics/pred-matchup">Explore the project <svg><use href="#out"/></svg></a>
+    <a href="https://github.com/nerdalytics/pred-matchup/blob/main/data/continuity.md">See the checks <svg><use href="#out"/></svg></a></div>
+  </article>
+  <article><div><h3>Qwen Code</h3><span class="mono">Open source</span></div>
+    <p>Two extensions can use the same skill name. I added the extension name so permission rules can tell them apart. I also fixed an update check that tried to run shell scripts as JavaScript.</p>
+    <div class="links"><a href="https://github.com/QwenLM/qwen-code/pull/10841">Skill names <svg><use href="#out"/></svg></a><a href="https://github.com/QwenLM/qwen-code/pull/7545">Update check <svg><use href="#out"/></svg></a></div>
+  </article>
+  <article><div><h3>Agent Chat</h3><span class="mono">Personal tool</span></div>
+    <p>I built a tool to coordinate Claude Code, Qwen Code and Codex across chat rooms. The API prevents an agent from editing messages written by a person or another agent.</p>
+    <div class="private">Private project</div>
+  </article>
+</section>
+<section id="about" class="about">
+  <div class="wrap block split">
+    <div><p class="eyebrow"><span></span>About me</p><h2>Software engineer</h2>
+</div>
+    <div><p>I lead a team building the canvas for a photo editor. I also teach colleagues how to use Claude Code and help them spot work they can automate for others.</p>
+    <p>I also built a Warcraft III replay parser and decision trees for a Quake III mod. Today I’m interested in how a small team can build a cast of characters that each move in their own way.</p></div>
+  </div>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="mark.svg" alt="" width="26" height="26">Portfolio</a><a href="#top">Back to top <svg aria-hidden="true" class="reverse"><use href="#down"/></svg></a></footer>
+</body>
+</html>

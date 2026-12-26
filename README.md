@@ -1,2 +1,17 @@
-# portfolio
-Applied AI and game development portfolio. Kestrel character motion studies in Godot and Blender, game tools and open source work.
+# Applied AI and game development
+
+[View the portfolio](https://nerdalytics.github.io/portfolio/)
+
+Kestrel is a character motion experiment in Godot and Blender. Turn the knight with the arrow keys or a horizontal drag. Compare the moving deck with the low beam, then read the courier rig test.
+
+## Run locally
+
+Serve the repository root with `python3 -m http.server 8000` and open [localhost:8000](http://localhost:8000/). The site uses relative paths and needs no build or third-party services. GitHub Pages serves the root of `main`.
+
+## What the recordings show
+
+The turntable uses 24 Blender renders of one running pose at 15-degree intervals. The silent videos show Kestrel lab trials with matching camera and timing for each pair. The moving deck changes pairs at 4 and 8 seconds. The beam clip replays the approach at quarter speed after 3.33 seconds.
+
+The table reports sampled endpoint crossings in separate runs with and without anticipation. The video shows the enabled run. The courier test concerns a different character and a different set of samples. These experiments do not establish production performance.
+
+The DM Sans and DM Mono licences are in [fonts](fonts/).
