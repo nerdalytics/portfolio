@@ -1,0 +1,39 @@
+name: Publish encrypted profile
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/profile.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      SEALED_PROFILE: ${{ vars.PORTFOLIO_PROFILE || 'v1.gDniEReqhh3iZltyek6mLxaY/CY/9VryeLZfydErEIpb/C1aX5HdcSgp4K+0WGFBxn5R5Ut34lmeg8UOZK2Cm/1xfimI7J4tRlQXK69P62iMw1nDphFGb8YmHzdAYvUBTPBFpFdJnda1lgSfPvwgvx/LIBAkZGvP/t3enwtDYNtXwQRWda3IVPRGZOGM2N91SjlqcSexB550JUCOBn/pQtU92FzU8RwRJQ6z9ExXwJARhv4WoT7FwFU3+XwSBbTfgpmiShrB5HOgNNGEIQiIj59GZxkHysso6/Hm66m0fhiDmSnFbxnbjOvwbVtN85NfGjBCpD0LrbRv06PYsizig2OHMrZ+KK0YfH7wzyGDHXijR2kiZOwER2FMmFkfgyOHFsCZBLbTCShgKv2OEKN5Ekit7Z9F8PaCY2ciIEzduqN+dLwRCsLFmEy9ovs+vP248NaNnZBtflLbZcJN+7I6NIohIpJMldL5FgY15BN8iTwL8yg9dD25fBX8pvP5g043lQwIcrde+Y83Rk0jBsfqvXmfZgOjn/pwjTRh8su5iBxNpWpvvB6OQEFM4ML3BXoocJx9A7kBCps54gbO4i02ha9Bi54pog==' }}
+    steps:
+      - name: Validate the encrypted value
+        run: |
+          python3 - <<'PY'
+          import base64, os
+          version, data = os.environ['SEALED_PROFILE'].split('.', 1)
+          raw = base64.b64decode(data, validate=True)
+          if version != 'v1' or not 64 <= len(raw) <= 8192:
+              raise SystemExit('Expected a sealed v1 profile.')
+          PY
+      - name: Update the static profile if it changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/contents/profile.txt"
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/contents/?ref=main" --jq '.[] | select(.name == "profile.txt") | .sha')
+          printf '%s\n' "$SEALED_PROFILE" > "$RUNNER_TEMP/profile.txt"
+          if [[ "$(git hash-object "$RUNNER_TEMP/profile.txt")" == "$existing" ]]; then exit 0; fi
+          options=()
+          if [[ -n "$existing" ]]; then options+=(-f "sha=$existing"); fi
+          gh api --silent --method PUT "$endpoint" -f branch=main \
+            -f message='Refresh encrypted profile' \
+            -f content="$(base64 -w0 "$RUNNER_TEMP/profile.txt")" "${options[@]}"
