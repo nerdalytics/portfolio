@@ -4,6 +4,12 @@
 
 Kestrel is a character motion experiment in Godot and Blender. Turn the knight with the arrow keys or a horizontal drag. Compare the moving deck with the low beam, then read the courier rig test.
 
+## Other projects
+
+- [Project MOBA](https://nerdalytics.github.io/portfolio/#project-moba) is a private multiplayer prototype. The Kestrel pilot is planned.
+- [cc-mods](https://github.com/nerdalytics/cc-mods) adds configurable gauges and developer tools to Claude Code.
+- [Beacon](https://nerdalytics.github.io/portfolio/#beacon) tracks reactive state in Node.js.
+
 ## Run locally
 
 Serve the repository root with `python3 -m http.server 8000` and open [localhost:8000](http://localhost:8000/). The site uses relative paths and needs no build or third-party services. GitHub Pages serves the root of `main`.

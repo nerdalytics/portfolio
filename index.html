@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e1216">
   <title>Portfolio | Applied AI and game development tools</title>
-  <meta name="description" content="Explore Kestrel, a character motion lab in Godot and Blender. Compare two motion tests and see how he checks the work of AI agents.">
+  <meta name="description" content="Explore the Kestrel motion lab, Project MOBA, cc-mods for Claude Code and Beacon, a reactive TypeScript library.">
   <meta property="og:title" content="Kestrel · Game development tools">
   <meta property="og:description" content="A knight, a ghost and a moving deck. Two motion studies and a rig test in Godot and Blender.">
   <meta property="og:image" content="https://nerdalytics.github.io/portfolio/media/cover.jpg">
@@ -140,21 +140,93 @@
     <details><summary>What I would test before shipping</summary><p>Kestrel is a lab prototype. I would start with one character, check its silhouette from the game camera and measure frame times on the target hardware. I would also verify that switching the animation system off leaves the timing of hits and movement unchanged.</p></details>
   </div>
 </section>
-<section class="wrap block more" id="projects">
-  <h2>Other projects</h2>
-  <article><div><h3>Pred Matchup</h3><span class="mono">Game tools</span></div>
-    <p>I designed a draft and equipment planner for Predecessor. When patch notes disagree on a value, the checker links both sources for review and leaves the calculator alone.</p>
-    <div class="links"><a href="https://github.com/nerdalytics/pred-matchup">Explore the project <svg><use href="#out"/></svg></a>
-    <a href="https://github.com/nerdalytics/pred-matchup/blob/main/data/continuity.md">See the checks <svg><use href="#out"/></svg></a></div>
-  </article>
-  <article><div><h3>Qwen Code</h3><span class="mono">Open source</span></div>
-    <p>Two extensions can use the same skill name. I added the extension name so permission rules can tell them apart. I also fixed an update check that tried to run shell scripts as JavaScript.</p>
-    <div class="links"><a href="https://github.com/QwenLM/qwen-code/pull/10841">Skill names <svg><use href="#out"/></svg></a><a href="https://github.com/QwenLM/qwen-code/pull/7545">Update check <svg><use href="#out"/></svg></a></div>
-  </article>
-  <article><div><h3>Agent Chat</h3><span class="mono">Personal tool</span></div>
-    <p>I built a tool to coordinate Claude Code, Qwen Code and Codex across chat rooms. The API prevents an agent from editing messages written by a person or another agent.</p>
-    <div class="private">Private project</div>
-  </article>
+<section class="wrap block more" id="projects" aria-labelledby="projects-title">
+  <h2 id="projects-title">Other projects</h2>
+  <div class="project-list">
+    <article id="project-moba" aria-labelledby="moba-title">
+      <div class="project-name">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path class="pale" d="M5 5h8l21 24-5 5L5 13Z M26 37l11-11m-5 6 9 9m-3 2 5-5"/>
+          <path d="M10 26l12 12M16 32l-9 9m-2-3 5 5M14 30l6-7m-2 11 7-7m4-6 14-9V5h-8L24 17" />
+        </svg>
+        <div><h3 id="moba-title">Project MOBA</h3><span class="mono">Private multiplayer prototype</span></div>
+      </div>
+      <p>I built a multiplayer arena prototype where players on separate laptops control heroes in the same match. I want to give each hero a distinct way of moving without changing when a turn starts or a hit lands.</p>
+      <details>
+        <summary>My plan for testing Kestrel</summary>
+        <p>I'd replay a turn and an attack with Kestrel on and off for one hero. Then I'd check the player and observer views against the game's timing for movement and hits.</p>
+      </details>
+    </article>
+    <article id="cc-mods" aria-labelledby="mods-title">
+      <div class="project-name">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="3" y="6" width="42" height="36" rx="5" class="pale"/>
+          <path class="pale" d="M3 15h42M9 10.5h.2m4 0h.2m4 0h.2"/>
+          <path d="m10 22 6 6-6 6m14-10h4m5 0h6M24 33h9m5 0h1"/>
+          <path d="M29 21v6m6 3v6" stroke-width="3"/>
+        </svg>
+        <div><h3 id="mods-title">cc-mods</h3><span class="mono">Claude Code customization</span></div>
+      </div>
+      <p>I built two mods for Claude Code. Cockpit puts usage limits, cost and Git status around the prompt. You can drag the gauges into place. Debug marks where mods can display text and graphics.</p>
+      <div class="links">
+        <a href="https://github.com/nerdalytics/cc-mods/tree/trunk/cockpit">Cockpit <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="https://github.com/nerdalytics/cc-mods/tree/trunk/debug">Debug <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </article>
+    <article id="beacon" aria-labelledby="beacon-title">
+      <div class="project-name">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path class="pale" d="M16 43l4-22h8l4 22m-21 0h26M15 21h18m-15-1v-8l6-6 6 6v8M24 6V3"/>
+          <path d="M13 14 3 10m10 8L3 22m32-8 10-4m-10 8 10 4M20 13h8m-4 0v5M19 29l10-4m-11 12 12-5"/>
+        </svg>
+        <div><h3 id="beacon-title">Beacon</h3><span class="mono">TypeScript and Node.js</span></div>
+      </div>
+      <p>I wrote Beacon to learn how reactive signals work. It tracks which properties a calculation reads. If several calculations finish out of order, an older result can't overwrite the newest one.</p>
+    </article>
+    <article id="pred-matchup" aria-labelledby="pred-title">
+      <div class="project-name">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path class="pale" d="m13 13-9 4 9 25 9-4m13-25 9 4-9 25-9-4"/>
+          <rect x="14" y="5" width="20" height="30" rx="3" class="pale"/>
+          <path d="m24 12 5 8-5 8-5-8Z"/>
+        </svg>
+        <div><h3 id="pred-title">Pred Matchup</h3><span class="mono">Game tools</span></div>
+      </div>
+      <p>I designed a draft and equipment planner for Predecessor. When patch notes disagree on a value, the checker links both sources for review and leaves the calculator unchanged.</p>
+      <div class="links">
+        <a href="https://github.com/nerdalytics/pred-matchup">Explore the project <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="https://github.com/nerdalytics/pred-matchup/blob/main/data/continuity.md">See the checks <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </article>
+    <article id="qwen-code" aria-labelledby="qwen-title">
+      <div class="project-name">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path class="pale" d="M11 14v20m26-20v6c0 12-26 1-26 14" />
+          <circle cx="11" cy="9" r="5"/><circle cx="11" cy="39" r="5"/><circle cx="37" cy="9" r="5"/>
+        </svg>
+        <div><h3 id="qwen-title">Qwen Code</h3><span class="mono">Open source contributions</span></div>
+      </div>
+      <p>Two extensions can use the same skill name. I added the extension name so permission rules can tell them apart. I also fixed an update check that tried to run shell scripts as JavaScript.</p>
+      <div class="links">
+        <a href="https://github.com/QwenLM/qwen-code/pull/10841">Skill names <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="https://github.com/QwenLM/qwen-code/pull/7545">Update check <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </article>
+    <article id="agent-chat" aria-labelledby="chat-title">
+      <div class="project-name">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path class="pale" d="M7 6h23q4 0 4 4v11q0 4-4 4H16L8 32v-7H7q-4 0-4-4V10q0-4 4-4Z"/>
+          <path d="M17 31v1q0 4 4 4h11l8 7v-7h1q4 0 4-4V21q0-4-4-4h-1M11 16h1m6 0h1m6 0h1"/>
+        </svg>
+        <div><h3 id="chat-title">Agent Chat</h3><span class="mono">Private developer tool</span></div>
+      </div>
+      <p>I built a tool to coordinate Claude Code, Qwen Code and Codex across chat rooms. The API prevents an agent from editing messages written by a person or another agent.</p>
+      <details>
+        <summary>How I work with agents</summary>
+        <p>In my personal projects, I refine requirements in OpenSpec and approve the design. Coding agents implement the plan. I test the result as a user.</p>
+      </details>
+    </article>
+  </div>
 </section>
 <section id="about" class="about">
   <div class="wrap block split">

@@ -106,23 +106,32 @@ summary:after{content:"+";font:400 29px/1 var(--mono);color:var(--accent)}
 details[open] summary:after{content:"−"}
 details p{max-width:70ch;padding-top:19px}
 .more h2{margin-bottom:34px}
-.more article{display:grid;grid-template-columns:1fr 1.65fr .85fr;gap:5%;border-top:1px solid var(--edge);padding:33px 0;align-items:start}
-.more article:last-child{padding-bottom:0}
-.more h3{margin-bottom:8px}
-.more .mono{color:var(--muted);font-size:14px;letter-spacing:0}
+.project-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:clamp(24px,3vw,48px);row-gap:30px}
+.more article{display:flex;flex-direction:column;align-items:flex-start;gap:18px;border-top:1px solid var(--edge);padding-top:28px;scroll-margin-top:12px}
+.more article:target{border-top-color:var(--accent)}
+.project-name{display:flex;gap:15px;align-items:center}
+.project-name svg{width:42px;height:42px;color:var(--accent);stroke-width:2}
+.project-name .pale{stroke:#a7bfd3}
+.more h3{margin-bottom:4px;font-size:clamp(1.48rem,2.1vw,1.8rem)}
+.more .mono{display:block;color:var(--muted);font-size:13px;letter-spacing:0}
 .more p{font-size:16px}
-.links,.private{justify-self:end}
-.links a{margin-top:0;font-size:15px;font-weight:400}
-.links a+a{margin-top:10px}
+.more details,.links{margin-top:auto;width:100%}
+.more details{padding:0;border:0}
+.more details[open]{margin-top:0}
+.more summary,.links a{font:400 15px/1.45 DM,system-ui,sans-serif;color:var(--accent);min-height:44px}
+.more summary{justify-content:flex-start;gap:9px;letter-spacing:0}
+.more summary:after{font-size:21px;color:inherit}
+.more details p{padding:6px 0 12px;color:var(--copy)}
+.links{display:flex;flex-wrap:wrap;column-gap:22px}
+.links a{margin-top:0;gap:6px}
 .links a svg{font-size:13px}
-.private{color:var(--muted);font-size:15px}
 footer{justify-content:space-between;padding-block:32px}
 footer a,footer .brand{gap:8px;font-size:15px;color:var(--muted)}
 .fallback{margin:24px 0}
 @media (hover:hover){
   a:hover,summary:hover,.rotation button:hover,.chapters a:hover{color:var(--accent)}
   .watch:hover,.start:hover{background:#ffbf84;color:#12171b}
-  .links a:hover,.jump:hover{color:var(--type)}
+  .more summary:hover,.links a:hover,.jump:hover{color:var(--type)}
   .external:hover{border-color:var(--accent)}
   .switcher button:hover{color:white;background:#202730}
 }
@@ -134,7 +143,6 @@ footer a,footer .brand{gap:8px;font-size:15px;color:var(--muted)}
   .angle{left:93%;font-size:10px}
   .eyebrow{font-size:11px}
   .study-info,.split{column-gap:5%;grid-template-columns:1fr 1fr}
-  .more article{grid-template-columns:1fr 1.7fr .9fr;gap:3%}
 }
 @media(max-width:790px){
   .wrap{width:88%}
@@ -152,17 +160,14 @@ footer a,footer .brand{gap:8px;font-size:15px;color:var(--muted)}
   .turntable{width:min(99%,385px)}
   .rotation{margin-top:-5px}
   .actions{justify-content:center;gap:28px;margin-top:15px}
-  .study-info,.split,.more article{grid-template-columns:1fr;gap:24px}
-  .more article{gap:12px;padding:26px 0}
-  .links,.private{justify-self:start}
-  .links{display:flex;flex-wrap:wrap;gap:10px 25px}
-  .links a+a{margin-top:0}
-  .more h3{margin-bottom:1px}
+  .study-info,.split{grid-template-columns:1fr;gap:24px}
   .section-head{margin-bottom:20px}
   .study-info{margin-top:24px}
   .about h2{margin-bottom:0}
   .split h2{font-size:clamp(2rem,7.6vw,3rem)}
   .more h2{margin-bottom:24px}
+  .project-list{row-gap:18px}
+  .more article{padding-top:22px;gap:12px}
 }
 @media(max-width:615px){
   .bar{min-height:66px;display:grid;grid-template-columns:1fr auto;gap:0}
